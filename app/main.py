@@ -5,6 +5,9 @@ from contextlib import asynccontextmanager
 from app.core.config import settings
 from app.db.database import test_db_connection, create_tables
 
+# Import employee router
+from app.api.employees import router as employee_router
+
 # Lifespan context manager
 @asynccontextmanager
 async def lifespan(app: FastAPI):
@@ -44,6 +47,9 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+# ✅ Register employee router - IMPORTANT!
+app.include_router(employee_router)
 
 # ---------- ROUTES ----------
 
