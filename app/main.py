@@ -5,8 +5,9 @@ from contextlib import asynccontextmanager
 from app.core.config import settings
 from app.db.database import test_db_connection, create_tables
 
-# Import employee router
+# Import routers
 from app.api.employees import router as employee_router
+from app.api.auth import router as auth_router
 
 # Lifespan context manager
 @asynccontextmanager
@@ -48,8 +49,9 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-# ✅ Register employee router - IMPORTANT!
+# Register routers
 app.include_router(employee_router)
+app.include_router(auth_router)
 
 # ---------- ROUTES ----------
 
