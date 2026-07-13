@@ -4,8 +4,6 @@ from contextlib import asynccontextmanager
 
 from app.core.config import settings
 from app.db.database import test_db_connection, create_tables
-
-# Import routers
 from app.api.employees import router as employee_router
 from app.api.auth import router as auth_router
 
@@ -40,10 +38,16 @@ app = FastAPI(
     lifespan=lifespan
 )
 
-# CORS middleware
+# ✅ CORS middleware - ALLOW FRONTEND
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:3000", "http://localhost:5173"],
+    allow_origins=[
+        "http://localhost:3000",
+        "http://localhost:5173",
+        "http://127.0.0.1:5173",
+        "http://localhost:5174",
+        "http://127.0.0.1:5174",
+    ],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
